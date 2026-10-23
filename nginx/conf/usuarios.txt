@@ -1,0 +1,2 @@
+alumno:$apr1$nfzEOXCh$CKcCJkBuIDC8A6BAXQK6x1
+profesor:$apr1$Z5U/DOZ3$Fg3X6tFb/oX/bhAYjvrme0

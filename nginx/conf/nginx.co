@@ -1,0 +1,22 @@
+events {
+
+worker_connections 1024;
+
+}
+
+http {
+    include    mime.types;
+    default type application/octet-stream;
+
+    server {
+        listen  127.0.0.1:8080;
+        
+        server_name localhost;
+        
+        location /{
+            root html;
+            index index.html;
+        }
+    }
+}
+

@@ -1,0 +1,28 @@
+2026/09/24 15:33:55 [notice] 20404#20232: signal process started
+2026/09/24 16:33:19 [error] 12276#20544: *1 CreateFile() "C:\daw\nginx/html/favicon.ico" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "127.0.0.1:8080", referrer: "http://127.0.0.1:8080/"
+2026/09/24 16:40:53 [notice] 12368#1728: signal process started
+2026/09/28 15:51:33 [emerg] 5748#12568: unknown directive "default" in C:\daw\nginx/conf/nginx.conf:9
+2026/09/28 15:51:38 [emerg] 12380#7924: unknown directive "default" in C:\daw\nginx/conf/nginx.conf:9
+2026/10/01 15:10:07 [emerg] 1728#12788: unknown directive "default" in C:\daw\nginx/conf/nginx.conf:9
+2026/10/01 15:10:28 [emerg] 11080#6496: unexpected end of file, expecting "}" in C:\daw\nginx/conf/nginx.conf:20
+2026/10/01 15:36:53 [notice] 5380#12832: signal process started
+2026/10/01 16:12:22 [notice] 13548#12508: signal process started
+2026/10/01 16:17:40 [error] 5356#14236: *17 CreateFile() "C:\daw\nginx/html/favicon.ico" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "localhost:8080", referrer: "http://localhost:8080/"
+2026/10/01 16:17:45 [error] 5356#14236: *17 CreateFile() "C:\daw\nginx/html/aviso" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /aviso HTTP/1.1", host: "localhost:8080"
+2026/10/01 16:31:38 [notice] 11432#7124: signal process started
+2026/10/01 16:43:41 [notice] 9072#4688: signal process started
+2026/10/05 15:35:51 [notice] 1948#9568: signal process started
+2026/10/05 15:36:21 [error] 9444#3888: *3 user "alumno": password mismatch, client: 127.0.0.1, server: localhost, request: "GET /privado/ HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/05 15:37:16 [error] 9444#3888: *5 user "alumno": password mismatch, client: 127.0.0.1, server: localhost, request: "GET /privado/ HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/05 15:37:37 [error] 9444#3888: *5 user "alumno": password mismatch, client: 127.0.0.1, server: localhost, request: "GET /privado/ HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/05 15:38:05 [error] 9444#3888: *6 CreateFile() "C:\daw\nginx/html/favicon.ico" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "127.0.0.1:8080", referrer: "http://127.0.0.1:8080/privado/"
+2026/10/05 15:38:47 [error] 9444#3888: *7 access forbidden by rule, client: 127.0.0.1, server: localhost, request: "GET /interno/ HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 15:54:43 [notice] 5676#11028: signal process started
+2026/10/08 15:56:10 [error] 12740#5824: *3 CreateFile() "C:\daw\nginx/html/favicon.ico" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "127.0.0.1:8443", referrer: "https://127.0.0.1:8443/"
+2026/10/08 16:28:02 [notice] 12676#2840: signal process started
+2026/10/08 16:29:15 [error] 6984#13760: *10 CreateFile() "C:\daw\nginx/html/noexiste" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /noexiste HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 16:29:18 [error] 6984#13760: *11 CreateFile() "C:\daw\nginx/html/tampoco" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /tampoco HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 16:29:21 [error] 6984#13760: *12 CreateFile() "C:\daw\nginx/html/noexiste" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /noexiste HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 16:29:43 [error] 6984#13760: *18 CreateFile() "C:\daw\nginx/html/noexiste" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /noexiste HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 16:29:43 [error] 6984#13760: *19 CreateFile() "C:\daw\nginx/html/tampoco" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /tampoco HTTP/1.1", host: "127.0.0.1:8080"
+2026/10/08 16:29:43 [error] 6984#13760: *20 CreateFile() "C:\daw\nginx/html/noexiste" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /noexiste HTTP/1.1", host: "127.0.0.1:8080"
