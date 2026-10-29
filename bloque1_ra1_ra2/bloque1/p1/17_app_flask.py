@@ -13,7 +13,12 @@ app = Flask(__name__)
 
 @app.route("/api/estado")
 def estado():
-    return {"estado": "ok"}             # un diccionario: Flask lo devuelve como JSON
+    return {"estado": "ok"}     # un diccionario: Flask lo devuelve como JSON
+
+
+    @app.route("/api/actividades")
+    def actividades():
+        return {"actividades": ["Huerto","Cine de verano","Limpieza del parque"]}
 
 
 @app.route("/", defaults={"ruta": ""})
