@@ -52,3 +52,6 @@
 127.0.0.1 - - [29/Oct/2026:15:25:54 +0100] "GET /api/actividades HTTP/1.1" 200 66 "-" "curl/8.21.0"
 127.0.0.1 - - [29/Oct/2026:15:25:57 +0100] "GET /quien HTTP/1.1" 200 57 "-" "curl/8.21.0"
 127.0.0.1 - - [29/Oct/2026:15:26:20 +0100] "HEAD /api/actividades HTTP/1.1" 200 0 "-" "curl/8.21.0"
+127.0.0.1 - - [29/Oct/2026:16:23:29 +0100] "GET / HTTP/1.1" 499 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
+127.0.0.1 - - [29/Oct/2026:16:23:31 +0100] "GET / HTTP/1.1" 502 150 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
+127.0.0.1 - - [29/Oct/2026:16:23:32 +0100] "GET /favicon.ico HTTP/1.1" 499 0 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
