@@ -1,5 +1,0 @@
-172.17.0.1 - - [29/Oct/2026:15:24:18 +0000] "GET / HTTP/1.1" 200 239 "https://github.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0" "217.127.188.212"
-172.17.0.1 - - [29/Oct/2026:15:24:18 +0000] "GET /favicon.ico HTTP/1.1" 404 146 "https://frightening-phantom-r46qrg9v5pr9c5qpj-8080.app.github.dev/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0" "217.127.188.212"
-172.17.0.1 - - [29/Oct/2026:15:24:59 +0000] "HEAD / HTTP/1.1" 200 0 "-" "curl/8.5.0" "-"
-172.17.0.1 - - [29/Oct/2026:15:26:14 +0000] "GET / HTTP/1.1" 200 239 "-" "curl/8.5.0" "-"
-172.17.0.1 - - [29/Oct/2026:15:26:19 +0000] "GET /noexiste HTTP/1.1" 404 146 "-" "curl/8.5.0" "-"
