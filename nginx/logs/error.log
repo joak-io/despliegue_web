@@ -42,3 +42,4 @@
 2026/11/16 17:22:13 [notice] 14628#13076: signal process started
 2026/11/16 17:22:16 [notice] 15828#9376: signal process started
 2026/11/16 17:22:16 [error] 15828#9376: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/16 17:25:01 [notice] 15508#13700: signal process started
