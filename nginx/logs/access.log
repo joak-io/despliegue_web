@@ -55,3 +55,5 @@
 127.0.0.1 - - [29/Oct/2026:16:23:29 +0100] "GET / HTTP/1.1" 499 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
 127.0.0.1 - - [29/Oct/2026:16:23:31 +0100] "GET / HTTP/1.1" 502 150 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
 127.0.0.1 - - [29/Oct/2026:16:23:32 +0100] "GET /favicon.ico HTTP/1.1" 499 0 "http://localhost:8080/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0"
+127.0.0.1 - - [16/Nov/2026:17:16:57 +0100] "GET / HTTP/1.1" 301 162 "-" "curl/8.21.0"
+127.0.0.1 - - [16/Nov/2026:17:20:22 +0100] "GET / HTTP/1.1" 301 162 "-" "curl/8.21.0"

@@ -1,2 +1,3 @@
-alumno:$apr1$nfzEOXCh$CKcCJkBuIDC8A6BAXQK6x1
-profesor:$apr1$Z5U/DOZ3$Fg3X6tFb/oX/bhAYjvrme0
+lucia:$apr1$4clZLB89$vDw18H5eRddXdqTzL0pxk0
+pablo:$apr1$b7Qq9hkF$907CL7rIAk8c85Jd0AIEl/
+irene:$apr1$P8lHhwgK$1fWnrubiSQ/IxkvDutAgj/

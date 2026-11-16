@@ -27,3 +27,18 @@
 2026/10/08 16:29:43 [error] 6984#13760: *19 CreateFile() "C:\daw\nginx/html/tampoco" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /tampoco HTTP/1.1", host: "127.0.0.1:8080"
 2026/10/08 16:29:43 [error] 6984#13760: *20 CreateFile() "C:\daw\nginx/html/noexiste" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: localhost, request: "GET /noexiste HTTP/1.1", host: "127.0.0.1:8080"
 2026/10/29 16:23:31 [error] 9332#13204: *13 connect() failed (10061: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:8000/", host: "localhost:8080"
+2026/11/16 17:16:23 [notice] 14556#14732: signal process started
+2026/11/16 17:16:23 [error] 14556#14732: OpenEvent("Global\ngx_stop_2800") failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/16 17:16:25 [emerg] 1728#12736: cannot load certificate key "C:\daw\nginx/conf/publica.key": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(C:\daw\nginx/conf/publica.key, r) error:10000080:BIO routines::no such file)
+2026/11/16 17:16:53 [emerg] 2040#13132: cannot load certificate key "C:\daw\nginx/conf/publica.key": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(C:\daw\nginx/conf/publica.key, r) error:10000080:BIO routines::no such file)
+2026/11/16 17:16:59 [error] 15828#7596: *6 CreateFile() "C:\daw\nginx/sitios/publica/pagina-inexistente.html" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: publica.localhost, request: "GET /pagina-inexistente.html HTTP/1.1", host: "publica.localhost:8443"
+2026/11/16 17:16:59 [error] 15828#7596: *7 CreateFile() "C:\daw\nginx/sitios/publica/pagina-inexistente.html" failed (2: El sistema no puede encontrar el archivo especificado), client: 127.0.0.1, server: publica.localhost, request: "GET /pagina-inexistente.html HTTP/1.1", host: "publica.localhost:8443"
+2026/11/16 17:17:02 [error] 15828#7596: *15 user "lucia": password mismatch, client: 127.0.0.1, server: publica.localhost, request: "GET /socios/ HTTP/1.1", host: "publica.localhost:8443"
+2026/11/16 17:17:04 [error] 15828#7596: *18 access forbidden by rule, client: 127.0.0.1, server: publica.localhost, request: "GET /oficina/ HTTP/1.1", host: "publica.localhost:8443"
+2026/11/16 17:17:06 [error] 15828#7596: *29 client intended to send too large body: 2000 bytes, client: 127.0.0.1, server: publica.localhost, request: "POST /api/peliculas HTTP/1.1", host: "publica.localhost:8443"
+2026/11/16 17:20:12 [notice] 3312#11280: signal process started
+2026/11/16 17:20:18 [notice] 4528#12096: signal process started
+2026/11/16 17:20:18 [error] 4528#12096: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/16 17:22:13 [notice] 14628#13076: signal process started
+2026/11/16 17:22:16 [notice] 15828#9376: signal process started
+2026/11/16 17:22:16 [error] 15828#9376: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
