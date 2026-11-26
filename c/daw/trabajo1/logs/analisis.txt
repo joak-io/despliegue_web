@@ -1,0 +1,17 @@
+24 peticiones
+Codigos de estado:
+   200  16
+   404  3
+   401  3
+   403  1
+   413  1
+Rutas mas pedidas:
+   6  /
+   3  /socios/
+   2  /pagina-inexistente.html
+Rutas que dan 404:
+   2  /pagina-inexistente.html
+   1  /api/peliculas/9
+Tiempo Medio: 0.001 s
+La mas lenta: /avisos (0.015 s)
+Errores (400 o más): 33.3 %
