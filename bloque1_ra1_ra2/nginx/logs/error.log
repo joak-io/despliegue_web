@@ -43,3 +43,11 @@
 2026/11/16 17:22:16 [notice] 15828#9376: signal process started
 2026/11/16 17:22:16 [error] 15828#9376: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
 2026/11/16 17:25:01 [notice] 15508#13700: signal process started
+2026/11/19 15:00:39 [notice] 14400#2244: signal process started
+2026/11/19 15:00:39 [error] 14400#2244: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/23 15:05:50 [notice] 8728#6264: signal process started
+2026/11/23 15:05:50 [error] 8728#6264: OpenEvent("Global\ngx_stop_13532") failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/23 15:06:12 [notice] 1688#6152: signal process started
+2026/11/23 15:09:30 [notice] 15944#9180: signal process started
+2026/11/23 15:09:30 [error] 15944#9180: CreateFile() "C:\daw\nginx/logs/nginx.pid" failed (2: El sistema no puede encontrar el archivo especificado)
+2026/11/23 15:31:27 [notice] 2444#6544: signal process started

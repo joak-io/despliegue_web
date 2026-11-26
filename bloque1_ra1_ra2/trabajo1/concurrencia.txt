@@ -1,0 +1,1 @@
+TOTAL para 8 peticiones a la vez: 4.12 s

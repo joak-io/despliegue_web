@@ -1,0 +1,143 @@
+﻿DESPLIEGUE DE APLICACIONES WEB (2.º DAW) - COMANDOS DEL BLOQUE 2
+Aplicaciones, servicios y documentación: RA3, RA4, RA5 y RA6.
+Todo en Git Bash dentro de VS Code. Formato: orden  -  qué hace.
+
+LA CARPETA DE CADA PRÁCTICA Y NGINX
+mkdir -p /c/daw/bloque2/p1  -  crear la carpeta de la práctica (p1, p2...). Después, en VS Code,
+       Archivo -> Abrir carpeta -> esa carpeta, y una terminal nueva.
+python -m zipfile -e ~/Downloads/01_biblioteca.zip /c/daw/bloque2  -  descomprimir el .zip del
+       ejemplo, bajado de Aeducar (un clic: se baja a Descargas, ~/Downloads). El último trozo,
+       /c/daw/bloque2, es la carpeta donde se descomprime (en la práctica, /c/daw/bloque2/p1...).
+ls -1  -  ver lo que hay, uno por línea (las carpetas, con / detrás).
+Ctrl+Shift+5  -  dividir el panel de la terminal: a la izquierda la A (los servidores), a la
+       derecha la B (curl, nslookup, git).
+cd /c/daw/nginx  -  ir a la carpeta de nginx: las órdenes ./nginx van desde ahí.
+taskkill //F //IM nginx.exe  -  parar todos los nginx; con ./nginx & detrás es el arranque limpio.
+       Si no encuentra el proceso, no había ninguno.
+./nginx &  -  arrancar nginx de fondo.
+./nginx -t  -  comprobar la configuración antes de arrancar o recargar.
+Ctrl+C  -  parar el servidor de la terminal A (la aplicación, el FTP, el DNS).
+
+1. EL SERVIDOR DE APLICACIONES
+python -m pip show waitress  -  de dónde sale una biblioteca compartida y qué versión es
+       (Version y Location).
+python 01_crear_socio.py socios.txt ana socio 1234  -  añadir un socio (fichero, usuario, rol y
+       contraseña) con el resumen de su contraseña.
+export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")  -  la clave de la
+       sesión, al azar y solo para esa terminal (en la A, antes de arrancar).
+python 01_arrancar.py 01_biblioteca.toml  -  arrancar la aplicación con su configuración (terminal
+       A). Si sale WinError 10048, ya hay otra en ese puerto.
+curl -i http://127.0.0.1:8000/api/libros/1  -  pedir un libro a la API, con las cabeceras (-i).
+curl -i -c galletas.txt -d "usuario=ana&contrasena=1234" http://127.0.0.1:8000/entrar  -  entrar
+       como un socio y guardar la cookie de la sesión (-c).
+curl -b galletas.txt http://127.0.0.1:8000/prestamos  -  pedir con la cookie (-b), como el
+       navegador. Sin ella, 401; con un socio sin permiso, 403.
+
+2. LA APLICACIÓN EN PRODUCCIÓN
+openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "//CN=localhost" -keyout
+       conf/biblioteca.key -out conf/biblioteca.crt  -  crear el certificado de nginx (desde
+       /c/daw/nginx; //CN por Git Bash).
+cp ../bloque2/02_proxy.conf conf/nginx.conf  -  poner la configuración del proxy con HTTPS (en la
+       práctica, ../bloque2/p2/p2_proxy.conf).
+python 01_arrancar.py 02_produccion.toml  -  la biblioteca en producción: detrás de nginx, con
+       límite de tamaño y registro en biblioteca.log.
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://127.0.0.1:8080/  -  ver solo el
+       código y adónde redirige (301 a HTTPS).
+curl -k https://127.0.0.1:8443/api/conexion  -  por HTTPS (-k: certificado nuestro); tiene que
+       decir "esquema":"https".
+curl -k -i -d @grande.txt https://127.0.0.1:8443/entrar  -  mandar un fichero como datos (-d @):
+       de más de 1 KB, el 413 de waitress.
+grep -E "ERROR|ZeroDivision" biblioteca.log  -  los errores, en el registro.
+python 02_pruebas.py  -  prueba de funcionamiento (cada ruta con su código) y de carga (40
+       peticiones, 8 a la vez).
+python p2_pruebas.py | tee p2_carga_8_hilos.txt  -  lo mismo, enseñándolo y guardándolo (tee).
+
+3. TRANSFERENCIA DE ARCHIVOS
+python 03_servidor_ftp.py  -  arrancar el servidor FTP en el 2121 (terminal A).
+curl --list-only ftp://127.0.0.1:2121/  -  la lista, como anónimo.
+curl ftp://127.0.0.1:2121/catalogo.txt  -  bajar un fichero y verlo.
+curl -T novedades.txt ftp://127.0.0.1:2121/ --user ana:1234  -  subir un fichero con usuario
+       (-T). 550: sin permiso; 552: cuota; 530: contraseña mala.
+curl --list-only -Q "DELE grande.bin" ftp://127.0.0.1:2121/ --user ana:1234  -  mandar una orden
+       FTP tal cual (-Q): aquí, borrar.
+curl --list-only -P - ftp://127.0.0.1:2121/ --user luis:abcd  -  la lista en modo activo (-P -);
+       sin él, pasivo.
+head -c 1200000 /dev/zero > grande.bin  -  un fichero de relleno de ese tamaño, para la cuota.
+python 03_espia_ftp.py  -  un cliente FTP que pasa por un espía: lo que viaja en claro.
+ftp://ana@127.0.0.1:2121/  -  en la barra del Explorador de Windows: el FTP como una carpeta.
+
+4. TRANSFERENCIA SEGURA Y WEBDAV
+openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "//CN=127.0.0.1" -keyout ftp.key -out
+       ftp.crt  -  el certificado del servidor FTPS, junto al servidor.
+python 04_servidor_ftps.py  -  arrancar el servidor FTPS (terminal A).
+curl --ssl-reqd -k --list-only ftp://127.0.0.1:2121/ --user ana:1234  -  la lista, cifrada con
+       TLS (--ssl-reqd). Sin él, 550.
+python 03_espia_ftp.py tls  -  el espía, con TLS: ya no se ve la contraseña.
+curl --ssl-reqd -k -T index.html ftp://127.0.0.1:2121/ --user web:publicar  -  publicar la
+       portada por FTPS en la carpeta de nginx.
+echo "ana:$(openssl passwd -apr1 1234)" > conf/bibliotecarios.txt  -  el usuario de WebDAV (desde
+       /c/daw/nginx; >> añade otro).
+curl -w "%{http_code}\n" -u ana:1234 -T novedades.txt http://127.0.0.1:8080/subidas/  -  subir
+       por WebDAV (201 creado, 204 sustituido; sin usuario, 401; demasiado grande, 413).
+curl -u ana:1234 http://127.0.0.1:8080/subidas/novedades.txt  -  bajar un fichero de WebDAV, con
+       su usuario.
+curl -w "%{http_code}\n" -u ana:1234 -X DELETE http://127.0.0.1:8080/subidas/novedades.txt  -
+       borrar por WebDAV (-X MKCOL crea una carpeta).
+
+5. NOMBRES DE DOMINIO
+python 05_servidor_dns.py 05_biblioteca.zona  -  arrancar el DNS con su zona, en el 53 (terminal
+       A). Lee la zona al arrancar: si se cambia, Ctrl+C y otra vez.
+nslookup biblioteca.test. 127.0.0.1  -  preguntar un nombre (con su punto final) a nuestro DNS.
+nslookup -type=MX biblioteca.test. 127.0.0.1  -  otro registro: MX, TXT, SOA, NS...
+nslookup -debug biblioteca.test. 127.0.0.1 | grep -A 1 "internet address"  -  la respuesta
+       entera; aquí, la dirección y su TTL.
+
+6. EL SERVICIO DE DIRECTORIO
+python directorio.py 06_biblioteca.ldif  -  el árbol del directorio cargado desde el LDIF.
+python directorio.py 06_biblioteca.ldif '(uid=ana)'  -  buscar con un filtro, entre comillas
+       simples.
+python 06_app_login.py  -  la aplicación que valida contra el directorio (terminal A).
+curl -i -d "usuario=marta&clave=lazarillo" http://127.0.0.1:8000/login  -  entrar: 200 dentro,
+       401 contraseña mala, 403 sin el grupo.
+
+7. DOCUMENTACIÓN, VERSIONES E INTEGRACIÓN CONTINUA
+python -m pdoc -d google prestamos.py -o docs  -  la documentación del módulo, en HTML, en docs
+       (sin -o arranca un servidor en el 8080).
+python -m pytest -v  -  pasar las pruebas (test_*.py); con otro nombre, al final el fichero.
+sed -i 's/MULTA_POR_DIA = 0.5/MULTA_POR_DIA = 1/' prestamos.py  -  cambiar un texto de un fichero
+       desde la terminal (aquí, la multa, para ver que las pruebas lo pillan).
+git config --global user.name "Nombre Apellido"  -  vuestro nombre en Git (y user.email, y
+       init.defaultBranch main). Una vez por equipo.
+printf "docs/\n__pycache__/\n.pytest_cache/\n.env\n" > .gitignore  -  el .gitignore: lo que git
+       no guarda nunca (una línea por cosa).
+git init  -  convertir la carpeta en un repositorio.
+git status --short  -  qué ha cambiado (?? nuevo, M modificado).
+git add fichero  -  preparar un cambio para el siguiente commit.
+git commit -m "mensaje"  -  guardar lo preparado (-am: todo lo vigilado que ha cambiado).
+git log --oneline --graph  -  la historia, un commit por línea, con las ramas.
+git switch -c verano  -  crear una rama y pasar a ella (git switch main, volver).
+git merge verano  -  traer los commits de otra rama. Si hay conflicto, se decide y git add.
+git checkout --theirs fichero  -  en un conflicto, quedarse con la versión que llega.
+git check-ignore -v .env  -  qué línea del .gitignore deja fuera ese fichero.
+git tag -a v1.0 -m "Primera version"  -  marcar una versión (git describe --tags, en cuál estáis).
+git log --no-merges --format="- %s" > CHANGELOG.md  -  la lista de cambios, de los mensajes.
+git push  -  subir los commits a GitHub (git pull, bajar los de los demás).
+
+PARA EL TRABAJO: EL CODESPACE (en su terminal; cada carpeta de contenedores.zip trae su LEEME.txt)
+sudo iptables-legacy -P FORWARD ACCEPT  -  cada vez que se abre el Codespace, antes de Compose (si
+       no, nginx contesta 504).
+docker compose up -d --build  -  construir y levantar los contenedores de compose.yaml (la
+       biblioteca y nginx); docker compose ps los enseña y docker compose down los quita.
+docker build -t ftp-biblioteca .  -  construir una imagen con el Dockerfile de la carpeta.
+docker run -d --name ftp -p 2121:2121 -p 60000-60009:60000-60009 ftp-biblioteca  -  lanzarla, con
+       el puerto de control y los pasivos publicados (sin los pasivos, entra pero no lista).
+docker logs ftp  -  lo que ha escrito el contenedor. docker rm -f ftp lo quita.
+
+PARA EL TRABAJO: EL REPOSITORIO DEL GRUPO (todo, paso a paso, en repositorio.zip)
+git remote add origin https://github.com/USUARIO/NOMBRE.git  -  conectar el repositorio del PC con
+       el de GitHub (en el Codespace ya está conectado).
+git push -u origin main  -  subir main la primera vez (después, git push a secas).
+git push -u origin <rama>  -  subir una rama nueva; GitHub ofrece entonces Compare & pull request.
+git push --tags  -  subir las etiquetas (git push no las sube).
+python -m pytest -v  -  en el repositorio, las pruebas en test_*.py: si no, "no tests ran" y
+       GitHub Actions en rojo.
