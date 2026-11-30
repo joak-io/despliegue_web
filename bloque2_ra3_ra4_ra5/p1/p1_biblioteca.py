@@ -34,6 +34,8 @@ def portada():
 def todos(): #PAso 12 aca me quede
     return jsonify(LIBROS)
 
+
+
 @app.get("/api/libros/<int:numero>")
 def un_libro(numero):
     for libro in LIBROS:
@@ -75,6 +77,7 @@ def prestamos():
     return f"Prestamos de {session['usuario']}: Niebla\n"
 
 
+
 @app.get("/gestion")
 def gestion():
     if "usuario" not in session:
@@ -82,6 +85,18 @@ def gestion():
     if session["rol"] != "bibliotecario":
         abort(403)                           # ha entrado, pero no le toca
     return "Zona de gestion de la biblioteca\n"
+
+
+# Solo el personal: si no hay usuario en la sesion es 401 (no ha entrado) y si su rol no es
+# bibliotecario es 403 (ha entrado pero no le toca). sorted() sobre el diccionario de socios() da sus claves ordenadas.
+@app.get("/api/socios")
+def lista_socios():
+    if "usuario" not in session:
+        abort(401)
+    if session["rol"] != "bibliotecario":
+        abort(403)
+    return jsonify(sorted(socios()))
+
 
 
 @app.get("/salir")
@@ -93,20 +108,25 @@ def salir():
 # ==== De otro dia: en el ejemplo 1 no hace falta leerlo ====
 # /api/buscar y /api/media son de la practica 1 (la media falla a proposito: alli se arregla).
 # /api/conexion es del ejemplo 2: lo que la aplicacion sabe de quien le pide, detras de nginx.
-VALORACIONES = {1: [5, 4, 5], 2: []}         # el libro 2 aun no tiene ninguna
+VALORACIONES = {1: [5, 4, 5], 2: [], 4:[3,4]}         # el libro 2 aun no tiene ninguna
 
 
 @app.get("/api/buscar")
 def buscar():
     time.sleep(0.1)                          # como si consultara una base de datos
     texto = request.args.get("q", "").lower()
-    return jsonify([l for l in LIBROS if texto in l["titulo"].lower()])
+    return jsonify([l for l in LIBROS if texto in l["titulo"].lower() or texto in l["autor"].lower()])
 
 
 @app.get("/api/media/<int:numero>")
 def media(numero):
-    # Un fallo a proposito (practicas 1 y 2): el libro 2 no tiene valoraciones y divide entre cero
-    estrellas = VALORACIONES[numero]
+    estrellas = VALORACIONES.get(numero, [])
+
+
+    if not estrellas:
+        return jsonify(error="Ese libro no tiene valoraciones"), 404
+
+
     return jsonify(media=round(sum(estrellas) / len(estrellas), 1))
 
 
