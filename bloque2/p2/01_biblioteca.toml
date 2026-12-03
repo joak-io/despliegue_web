@@ -1,0 +1,20 @@
+# Ejemplo 1 - La biblioteca, servida por waitress con estos parametros.
+# Se cambia aqui y se reinicia la aplicacion: el codigo no se toca.
+# Antes de arrancar, en la misma terminal, la clave:  export SECRET_KEY=...
+
+[aplicacion]
+modulo = "01_biblioteca"          # el fichero .py, sin el .py
+
+[waitress]
+listen = "127.0.0.1:8000"         # solo desde este equipo: delante ira nginx
+threads = 8                       # peticiones que atiende a la vez
+connection_limit = 100            # conexiones abiertas, como mucho
+channel_timeout = 30              # segundos que espera a un cliente que no dice nada
+ident = "biblioteca"              # lo que dice la cabecera Server
+
+[flask]
+SOCIOS = "socios.txt"                 # el fichero de los socios
+PERMANENT_SESSION_LIFETIME = 1800     # la sesion caduca a los 30 minutos
+SESSION_COOKIE_HTTPONLY = true        # el JavaScript de la pagina no la puede leer
+SESSION_COOKIE_SAMESITE = "Lax"       # otras webs no la pueden mandar en sus formularios
+SESSION_COOKIE_SECURE = false         # true cuando haya HTTPS delante: solo viaja cifrada

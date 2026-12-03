@@ -1,0 +1,13 @@
+Prueba de funcionamiento de Joaquin:
+  OK    / -> 200
+  OK    /static/estilo.css -> 200
+  OK    /api/libros/1 -> 200
+  OK    /api/libros/99 -> 404
+  OK    /prestamos -> 401
+  OK    /no-existe -> 404
+  OK    /api/media/2 -> 500
+  7 de 7 pruebas bien
+Prueba de carga:
+  40 peticiones, 8 a la vez: 4.06 s en total
+  9.9 peticiones por segundo
+  espera media 0.74 s, la peor 0.81 s

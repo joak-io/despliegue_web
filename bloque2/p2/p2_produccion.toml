@@ -1,0 +1,30 @@
+# Ejemplo 2 - La biblioteca en produccion: detras de nginx, con limites y con su registro.
+# Es 01_biblioteca.toml con lo de produccion. Antes de arrancar:  export SECRET_KEY=...
+
+[aplicacion]
+modulo = "01_biblioteca"
+
+[waitress]
+listen = "127.0.0.1:8000"
+threads = 1
+connection_limit = 100
+channel_timeout = 30
+ident = "biblioteca"
+max_request_body_size = 1024      # una peticion de mas de 1 KB, rechazada (413)
+# Fiarse de las cabeceras X-Forwarded-... solo si llegan de nginx (127.0.0.1)
+trusted_proxy = "127.0.0.1"
+trusted_proxy_count = 1
+trusted_proxy_headers = ["x-forwarded-for", "x-forwarded-proto"]
+
+[flask]
+SOCIOS = "socios.txt"
+PERMANENT_SESSION_LIFETIME = 1800
+SESSION_COOKIE_HTTPONLY = true
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = true          # ya hay HTTPS delante: la cookie solo viaja cifrada
+
+[registro]                            # los errores, a un fichero; al usuario, ningun detalle
+filename = "biblioteca.log"
+level = "INFO"
+format = "%(asctime)s %(levelname)s %(name)s: %(message)s"
+datefmt = "%d/%m/%Y %H:%M:%S"
