@@ -87,8 +87,8 @@ def gestion():
     return "Zona de gestion de la biblioteca\n"
 
 
-# Solo el personal: si no hay usuario en la sesion es 401 (no ha entrado) y si su rol no es
-# bibliotecario es 403 (ha entrado pero no le toca). sorted() sobre el diccionario de socios() da sus claves ordenadas.
+# Miro la sesion: el 401 pasa pq no hay un usuario y si lo hay pero no es bibliotecario lanza el 403.
+# Si pasa, ordena (sorted()) sobre el diccionario de socios() y da los nombres (las claves).
 @app.get("/api/socios")
 def lista_socios():
     if "usuario" not in session:
